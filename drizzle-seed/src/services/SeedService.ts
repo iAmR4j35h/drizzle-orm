@@ -1241,14 +1241,9 @@ export class SeedService {
 							&& tableGenerators[rel.columns[colIdx]!]?.wasRefined === false
 						) {
 							const refColName = rel.refColumns[colIdx] as string;
-							pRNGSeed = generateHashFromString(
-								`${table.tableName}.${refColName}`,
-							);
 
-							const refColumnGenerator: typeof tableGenerators = {};
-							refColumnGenerator[refColName] = {
-								...tableGenerators[refColName]!,
-								pRNGSeed,
+							const refColumnGenerator: typeof tableGenerators = {
+								[refColName]: tableGenerators[refColName]!,
 							};
 
 							refColumnValues = (await this.generateColumnsValuesByGenerators({

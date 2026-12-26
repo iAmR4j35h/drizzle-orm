@@ -1,3 +1,4 @@
+import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 import {
 	boolean,
 	date,
@@ -319,4 +320,14 @@ export const uuidTable = schema.table('uuid_table', {
 
 export const uuidArrayTable = schema.table('uuid_array_table', {
 	uuid: uuid('uuid').array(),
+});
+
+export const selfReferenceUuidTable = schema.table('self_reference_uuid_table', {
+	id: uuid('id').primaryKey(),
+	parentId: uuid('parent_id').references((): AnyPgColumn => selfReferenceUuidTable.id),
+});
+
+export const selfReferenceTextTable = schema.table('self_reference_text_table', {
+	id: text('id').primaryKey(),
+	parentId: text('parent_id').references((): AnyPgColumn => selfReferenceTextTable.id),
 });
